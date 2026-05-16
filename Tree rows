@@ -1,0 +1,30 @@
+from collections import defaultdict
+#sets={}
+sets = defaultdict(list)
+f=open('C:\\Users\\Ryzen5600g\\Desktop\\26.txt')
+for s in f:
+    numbers = [int(x) for x in s.split()]
+    row_num = numbers[0]
+    tree_pos = numbers[1]
+##    if set_num not in sets:
+##        sets[set_num] = []
+##    sets[set_num].append(value)
+    sets[row_num].append(tree_pos)
+
+target_row = None
+first_free_spot = None
+
+for row_id in sorted(sets.keys()):
+    positions = sorted(sets[row_id])
+
+    for i in range(len(positions)-1):
+        a=positions[i]
+        b=positions[i+1]
+
+        if b - a == 14:
+            target_row = row_id
+            first_free_spot = a+1
+print(target_row, first_free_spot)
+#print(list(sets.keys())[1])
+#Key error 1
+    
